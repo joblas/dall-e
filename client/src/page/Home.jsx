@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { Card, FormField, Loader } from '../components';
+import { API_URL } from '../config';
 
 const RenderCards = ({ data, title }) => {
   if (data?.length > 0) {
@@ -28,7 +29,7 @@ const Home = () => {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:8081/api/v1/post', {
+      const response = await fetch(`${API_URL}/api/v1/post`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
