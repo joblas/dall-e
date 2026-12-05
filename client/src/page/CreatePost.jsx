@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { preview } from '../assets';
 import { getRandomPrompt } from '../utils';
 import { FormField, Loader } from '../components';
+import { API_URL } from '../config';
 
 const CreatePost = () => {
   const navigate = useNavigate();
@@ -36,9 +37,9 @@ const CreatePost = () => {
         console.log('Sending request to DALL-E API with prompt:', form.prompt);
         
         // Log API details for debugging
-        console.log('API URL:', 'http://localhost:8081/api/v1/dalle');
+        console.log('API URL:', `${API_URL}/api/v1/dalle`);
         
-        const response = await fetch('http://localhost:8081/api/v1/dalle', {
+        const response = await fetch(`${API_URL}/api/v1/dalle`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -170,7 +171,7 @@ const CreatePost = () => {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
         
-        const response = await fetch('http://localhost:8081/api/v1/post', {
+        const response = await fetch(`${API_URL}/api/v1/post`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
